@@ -1,0 +1,87 @@
+@import '@fontsource-variable/anek-latin';
+@import '@fontsource-variable/anek-devanagari';
+@import '@fontsource-variable/anek-bangla';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply min-h-screen bg-gray-50 font-sans text-[1.0625rem] leading-relaxed text-gray-700 antialiased dark:bg-gray-950 dark:text-gray-300;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply text-balance font-semibold text-gray-900 dark:text-white;
+  }
+
+  p {
+    @apply text-pretty;
+  }
+
+  ::selection {
+    @apply bg-blue-600 text-white;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-blue-600 dark:outline-emerald-400;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/70 bg-white/65 shadow-glass backdrop-blur-xl dark:border-white/10 dark:bg-gray-900/60 dark:shadow-glass-dark;
+  }
+
+  .surface {
+    @apply border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900;
+  }
+
+  .section {
+    @apply py-20 sm:py-24 lg:py-32;
+  }
+
+  .link {
+    @apply font-medium text-blue-700 underline decoration-blue-300 underline-offset-4 transition-colors hover:decoration-blue-700 dark:text-blue-300 dark:decoration-blue-700 dark:hover:decoration-blue-300;
+  }
+
+  .hero-backdrop {
+    background-image:
+      radial-gradient(48rem 32rem at 8% -5%, rgb(59 130 246 / 0.28), transparent 65%),
+      radial-gradient(44rem 34rem at 98% 12%, rgb(16 185 129 / 0.26), transparent 65%),
+      linear-gradient(180deg, rgb(239 246 255), rgb(249 250 251));
+  }
+
+  .dark .hero-backdrop {
+    background-image:
+      radial-gradient(48rem 32rem at 8% -5%, rgb(37 99 235 / 0.34), transparent 65%),
+      radial-gradient(44rem 34rem at 98% 12%, rgb(5 150 105 / 0.26), transparent 65%),
+      linear-gradient(180deg, rgb(3 7 18), rgb(3 7 18));
+  }
+}
