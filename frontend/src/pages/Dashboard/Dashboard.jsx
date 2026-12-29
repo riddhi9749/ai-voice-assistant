@@ -2,6 +2,7 @@ import { Bookmark, ClipboardCheck, History } from 'lucide-react';
 import { Button } from '@/components/common/Button';
 import { PageHeader } from '@/components/common/PageHeader';
 import { RevealGroup, RevealItem } from '@/components/common/Reveal';
+import { useAuth } from '@/hooks/useAuth';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { PATHS } from '@/routes/paths';
 
@@ -13,10 +14,11 @@ const PANELS = [
 
 export default function Dashboard() {
   useDocumentTitle('Dashboard');
+  const { user } = useAuth();
 
   return (
     <>
-      <PageHeader title="Your dashboard" description="Your saved schemes, past questions and eligibility results.">
+      <PageHeader title={`Welcome, ${user.name}`} description="Your saved schemes, past questions and eligibility results.">
         <Button to={PATHS.schemes}>Browse schemes</Button>
       </PageHeader>
       <section aria-label="Your activity" className="section">

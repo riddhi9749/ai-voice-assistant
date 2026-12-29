@@ -14,3 +14,12 @@ export function writeStorage(key, value) {
   }
   return true;
 }
+
+export function removeStorage(key) {
+  try {
+    window.localStorage.removeItem(key);
+  } catch {
+    return false;
+  }
+  return true;
+}

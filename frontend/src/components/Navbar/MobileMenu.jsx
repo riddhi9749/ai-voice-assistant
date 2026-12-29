@@ -2,10 +2,19 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/common/Button';
 import { NAV_LINKS } from '@/components/Navbar/navLinks';
 import { NavItem } from '@/components/Navbar/NavItem';
+import { useAuth } from '@/hooks/useAuth';
 import { PATHS } from '@/routes/paths';
 import { EASE_OUT, fadeUp, staggerContainer } from '@/utils/motion';
 
 export function MobileMenu({ id, onNavigate }) {
+  const { status, logout } = useAuth();
+  const isGuest = status === 'guest';
+
+  const handleLogout = () => {
+    onNavigate();
+    logout();
+  };
+
   return (
     <motion.nav
       id={id}
@@ -32,12 +41,17 @@ export function MobileMenu({ id, onNavigate }) {
           ))}
         </ul>
         <motion.div variants={fadeUp} className="mt-3 grid grid-cols-2 gap-3">
-          <Button to={PATHS.login} variant="secondary" onClick={onNavigate}>
-            Log in
+          <Button to={isGuest ? PATHS.login : PATHS.dashboard} variant="secondary" onClick={onNavigate}>
+            {isGuest ? 'Log in' : 'Dashboard'}
           </Button>
           <Button to={PATHS.chat} onClick={onNavigate}>
             Ask a question
           </Button>
+          {!isGuest && (
+            <Button variant="secondary" onClick={handleLogout} className="col-span-2">
+              Log out
+            </Button>
+          )}
         </motion.div>
       </motion.div>
     </motion.nav>

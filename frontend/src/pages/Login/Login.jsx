@@ -1,28 +1,26 @@
 import { useMutation } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Button } from '@/components/common/Button';
 import { FormError } from '@/components/common/FormError';
 import { PasswordField } from '@/components/common/PasswordField';
 import { TextField } from '@/components/common/TextField';
+import { useAuth } from '@/hooks/useAuth';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { AuthLayout } from '@/layouts/AuthLayout';
 import { PATHS } from '@/routes/paths';
-import { authService } from '@/services/authService';
 import { emailRules } from '@/utils/validation';
 
 export default function Login() {
   useDocumentTitle('Log in');
-  const navigate = useNavigate();
+  const { state } = useLocation();
+  const auth = useAuth();
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm({ defaultValues: { email: '', password: '' } });
-  const login = useMutation({
-    mutationFn: authService.login,
-    onSuccess: () => navigate(PATHS.dashboard),
-  });
+  const login = useMutation({ mutationFn: auth.login });
 
   return (
     <AuthLayout
@@ -31,7 +29,7 @@ export default function Login() {
       footer={
         <>
           New here?{' '}
-          <Link to={PATHS.register} className="link">
+          <Link to={PATHS.register} state={state} className="link">
             Create an account
           </Link>
         </>

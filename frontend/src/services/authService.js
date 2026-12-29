@@ -9,4 +9,8 @@ export const authService = {
     const { data } = await api.post('/auth/register', { name, email, language, password });
     return data;
   },
+  getProfile: async ({ signal } = {}) => {
+    const { data } = await api.get('/auth/profile', { signal });
+    return data;
+  },
 };
