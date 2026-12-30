@@ -1,57 +1,103 @@
-import { Button } from '@/components/common/Button';
-import { PageHeader } from '@/components/common/PageHeader';
-import { RevealGroup, RevealItem } from '@/components/common/Reveal';
+import { ArrowDown } from 'lucide-react';
+import { useCallback, useState } from 'react';
+import { ChatDrawer } from '@/components/Chat/ChatDrawer';
+import { ChatInput } from '@/components/Chat/ChatInput';
+import { ChatSidebar } from '@/components/Chat/ChatSidebar';
+import { ChatToolbar } from '@/components/Chat/ChatToolbar';
+import { ChatWelcome } from '@/components/Chat/ChatWelcome';
+import { MessageList } from '@/components/Chat/MessageList';
+import { useAutoScroll } from '@/hooks/useAutoScroll';
+import { useChat } from '@/hooks/useChat';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
-import { PATHS } from '@/routes/paths';
+import { MYSCHEME_URL } from '@/utils/constants';
 
-const EXAMPLES = [
-  {
-    lang: 'en',
-    language: 'English',
-    questions: ['Which scholarships can I apply for after class 12?', 'What documents do I need for Ayushman Bharat?'],
-  },
-  {
-    lang: 'hi',
-    language: 'हिन्दी',
-    questions: ['घर बनाने के लिए कौन सी योजना है?', 'मेरी माँ को पेंशन कैसे मिल सकती है?'],
-  },
-  {
-    lang: 'bn',
-    language: 'বাংলা',
-    questions: ['কৃষকদের জন্য কী কী প্রকল্প আছে?', 'গ্যাস সংযোগের জন্য কীভাবে আবেদন করব?'],
-  },
-];
+const DRAWER_ID = 'chat-drawer';
 
 export default function Chat() {
   useDocumentTitle('Ask a question');
+  const chat = useChat();
+  const { conversations, activeId, turns, isPending } = chat;
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const { containerRef, contentRef, isFollowing, handleScroll, scrollToBottom } = useAutoScroll(
+    `${activeId}:${turns.length}`,
+    turns.length > 0,
+  );
+  const closeDrawer = useCallback(() => setDrawerOpen(false), []);
+
+  const startNewChat = () => {
+    chat.startNewChat();
+    closeDrawer();
+  };
+
+  const selectConversation = (id) => {
+    chat.selectConversation(id);
+    closeDrawer();
+  };
+
+  const sidebar = (
+    <ChatSidebar
+      conversations={conversations}
+      activeId={activeId}
+      onNewChat={startNewChat}
+      onSelect={selectConversation}
+    />
+  );
 
   return (
-    <>
-      <PageHeader
-        title="Voice and text chat is opening soon"
-        description="Until then, here are the kinds of questions you will be able to ask, in the language you prefer."
-      >
-        <Button to={PATHS.schemes}>Browse schemes</Button>
-      </PageHeader>
-      <section aria-label="Example questions" className="section">
-        <RevealGroup as="ul" className="container grid gap-5 md:grid-cols-3">
-          {EXAMPLES.map(({ lang, language, questions }) => (
-            <RevealItem as="li" key={lang} lang={lang} className="surface rounded-4xl p-6 sm:p-7">
-              <h2 className="text-2xl">{language}</h2>
-              <ul className="mt-5 space-y-3">
-                {questions.map((question) => (
-                  <li
-                    key={question}
-                    className="rounded-2xl rounded-bl-md bg-blue-50 px-4 py-3 leading-snug text-blue-950 dark:bg-blue-950/60 dark:text-blue-100"
-                  >
-                    {question}
-                  </li>
-                ))}
-              </ul>
-            </RevealItem>
-          ))}
-        </RevealGroup>
+    <div className="relative flex h-[100dvh] min-h-[26rem] overflow-hidden">
+      <aside className="mt-20 hidden w-72 shrink-0 rounded-tr-3xl border-r border-t border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900 lg:block">
+        {sidebar}
+      </aside>
+      <ChatDrawer id={DRAWER_ID} open={drawerOpen} onClose={closeDrawer}>
+        {sidebar}
+      </ChatDrawer>
+
+      <section aria-label="Conversation" className="flex min-w-0 flex-1 flex-col pt-20">
+        <ChatToolbar
+          key={activeId}
+          drawerId={DRAWER_ID}
+          drawerOpen={drawerOpen}
+          canClear={turns.length > 0}
+          onOpenDrawer={() => setDrawerOpen(true)}
+          onClear={chat.clearChat}
+        />
+        <div className="relative min-h-0 flex-1">
+          <div ref={containerRef} onScroll={handleScroll} className="h-full overflow-y-auto overscroll-contain">
+            <div ref={contentRef} className="mx-auto min-h-full max-w-3xl px-4 sm:px-6">
+              {turns.length === 0 ? (
+                <ChatWelcome onSelect={chat.sendMessage} />
+              ) : (
+                <MessageList
+                  key={activeId}
+                  turns={turns}
+                  onRegenerate={chat.regenerate}
+                  onTypingComplete={chat.completeTyping}
+                />
+              )}
+            </div>
+          </div>
+          {!isFollowing && turns.length > 0 && (
+            <button
+              type="button"
+              aria-label="Go to the latest message"
+              onClick={scrollToBottom}
+              className="surface absolute bottom-3 left-1/2 grid h-11 w-11 -translate-x-1/2 place-items-center rounded-2xl text-gray-900 shadow-lift transition-colors hover:border-gray-400 dark:text-white dark:hover:border-gray-500"
+            >
+              <ArrowDown size={20} aria-hidden="true" />
+            </button>
+          )}
+        </div>
+        <div className="mx-auto w-full max-w-3xl shrink-0 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:px-6">
+          <ChatInput focusKey={activeId} isPending={isPending} onSend={chat.sendMessage} />
+          <p className="mt-2 text-center text-base leading-snug text-gray-600 dark:text-gray-400">
+            Answers can be wrong. Check details on{' '}
+            <a href={MYSCHEME_URL} target="_blank" rel="noopener noreferrer" className="link">
+              myScheme
+            </a>
+            .
+          </p>
+        </div>
       </section>
-    </>
+    </div>
   );
 }

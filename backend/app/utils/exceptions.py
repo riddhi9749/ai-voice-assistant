@@ -17,3 +17,23 @@ class UnauthorizedError(AppError):
 
 class ConflictError(AppError):
     status_code = status.HTTP_409_CONFLICT
+
+
+class UnprocessableError(AppError):
+    status_code = 422
+
+
+class TooManyRequestsError(AppError):
+    status_code = status.HTTP_429_TOO_MANY_REQUESTS
+
+
+class BadGatewayError(AppError):
+    status_code = status.HTTP_502_BAD_GATEWAY
+
+
+class ServiceUnavailableError(AppError):
+    status_code = status.HTTP_503_SERVICE_UNAVAILABLE
+
+
+class GatewayTimeoutError(AppError):
+    status_code = status.HTTP_504_GATEWAY_TIMEOUT

@@ -15,7 +15,7 @@ class Settings(BaseModel):
     model_config = ConfigDict(hide_input_in_errors=True)
 
     app_name: str = "SchemeSathi API"
-    app_version: str = "0.2.0"
+    app_version: str = "0.3.0"
     environment: Literal["development", "production"] = "development"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
     api_v1_prefix: str = "/api/v1"
@@ -29,6 +29,9 @@ class Settings(BaseModel):
     uses_temporary_secret: bool = False
 
     bcrypt_rounds: int = Field(default=12, ge=10, le=16)
+
+    google_api_key: str = Field(default="", repr=False)
+    gemini_model: str = "gemini-3.5-flash-lite"
 
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
 
@@ -56,6 +59,8 @@ ENV_FIELDS = (
     "jwt_algorithm",
     "access_token_expire_minutes",
     "bcrypt_rounds",
+    "google_api_key",
+    "gemini_model",
     "cors_origins",
 )
 

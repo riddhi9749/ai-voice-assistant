@@ -21,6 +21,8 @@ logger = logging.getLogger(__name__)
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     if get_settings().uses_temporary_secret:
         logger.warning("JWT_SECRET_KEY is not set, using a temporary key. Restarting will log users out.")
+    if not get_settings().google_api_key:
+        logger.warning("GOOGLE_API_KEY is not set, chat will not answer until it is added to .env.")
     await run_in_threadpool(database.connect)
     yield
     database.close()

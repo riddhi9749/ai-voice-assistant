@@ -71,6 +71,58 @@
     @apply font-medium text-blue-700 underline decoration-blue-300 underline-offset-4 transition-colors hover:decoration-blue-700 dark:text-blue-300 dark:decoration-blue-700 dark:hover:decoration-blue-300;
   }
 
+  .markdown {
+    @apply space-y-4 text-gray-800 [overflow-wrap:anywhere] dark:text-gray-200;
+  }
+
+  .markdown :is(h1, h2, h3, h4) {
+    @apply pt-2 text-xl font-semibold leading-snug text-gray-900 dark:text-white;
+  }
+
+  .markdown ul {
+    @apply list-disc space-y-1.5 pl-6 marker:text-blue-700 dark:marker:text-blue-300;
+  }
+
+  .markdown ol {
+    @apply list-decimal space-y-1.5 pl-6 marker:font-medium marker:text-blue-700 dark:marker:text-blue-300;
+  }
+
+  .markdown li > :is(ul, ol) {
+    @apply mt-1.5;
+  }
+
+  .markdown .contains-task-list {
+    @apply list-none pl-1;
+  }
+
+  .markdown strong {
+    @apply font-semibold text-gray-900 dark:text-white;
+  }
+
+  .markdown blockquote {
+    @apply rounded-2xl bg-emerald-50 px-4 py-3 text-emerald-950 dark:bg-emerald-950/50 dark:text-emerald-100;
+  }
+
+  .markdown :not(pre) > code {
+    @apply rounded-md bg-gray-200/70 px-1.5 py-0.5 text-[0.9em] text-gray-900 dark:bg-gray-800 dark:text-gray-100;
+  }
+
+  .markdown hr {
+    @apply border-gray-200 dark:border-gray-800;
+  }
+
+  .markdown table {
+    @apply w-full border-collapse text-left leading-snug;
+  }
+
+  .markdown :is(th, td) {
+    @apply min-w-32 border-b border-gray-200 px-3 py-2.5 align-top [overflow-wrap:normal] first:pl-0 dark:border-gray-800;
+  }
+
+  .markdown th {
+    @apply border-gray-300 font-semibold text-gray-900 dark:border-gray-700 dark:text-white;
+  }
+
   .hero-backdrop {
     background-image:
       radial-gradient(48rem 32rem at 8% -5%, rgb(59 130 246 / 0.28), transparent 65%),

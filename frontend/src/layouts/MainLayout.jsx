@@ -5,6 +5,7 @@ import { Footer } from '@/components/Footer/Footer';
 import { Loading } from '@/components/Loading/Loading';
 import { Navbar } from '@/components/Navbar/Navbar';
 import { ScrollToTop } from '@/components/ScrollToTop/ScrollToTop';
+import { PATHS } from '@/routes/paths';
 import { pageTransition } from '@/utils/motion';
 
 function resetScroll() {
@@ -14,6 +15,7 @@ function resetScroll() {
 export function MainLayout() {
   const { pathname } = useLocation();
   const outlet = useOutlet();
+  const isFullScreen = pathname === PATHS.chat;
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -31,8 +33,12 @@ export function MainLayout() {
           </motion.div>
         </AnimatePresence>
       </main>
-      <Footer />
-      <ScrollToTop />
+      {!isFullScreen && (
+        <>
+          <Footer />
+          <ScrollToTop />
+        </>
+      )}
     </div>
   );
 }
